@@ -1,0 +1,15 @@
+model,outer_well,threshold,confirmations,inner_event_recall,inner_goal_reached
+logreg,2,0.8,2,0.8,True
+logreg,3,0.8,2,1.0,True
+logreg,9,0.7,2,0.9,True
+logreg,10,0.7,2,0.8,True
+logreg,11,0.8,1,0.875,True
+logreg,12,0.6,2,0.8,True
+logreg,13,0.8,2,0.8,True
+random_forest,2,0.2,2,0.9,True
+random_forest,3,0.2,2,1.0,True
+random_forest,9,0.3,1,0.8,True
+random_forest,10,0.4,1,0.8,True
+random_forest,11,0.4,2,0.875,True
+random_forest,12,0.3,2,0.8,True
+random_forest,13,0.3,2,0.9,True

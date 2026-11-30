@@ -1,0 +1,86 @@
+{
+  "experiment": "D20_research_baseline_comparison",
+  "source_hashes": {
+    "cohort": "bc0697ddc674aa44b3b5eeea212b7474db64356c9563b73408972e9c19d10c99",
+    "controls": "6014ff70ea5a6225247a1be83df0265de0d2d5a26ae15b3213ff9cc6d804d291",
+    "index": "7d386378504cd85d54a31f8d79271661cfe2d8c1aee7dee57c914cc1ca69421e"
+  },
+  "models": [
+    "logreg",
+    "random_forest"
+  ],
+  "features": [
+    "P-MON-CKP_mean",
+    "P-MON-CKP_std",
+    "P-MON-CKP_delta",
+    "P-MON-CKP_slope_per_hour",
+    "P-TPT_mean",
+    "P-TPT_std",
+    "P-TPT_delta",
+    "P-TPT_slope_per_hour",
+    "T-TPT_mean",
+    "T-TPT_std",
+    "T-TPT_delta",
+    "T-TPT_slope_per_hour"
+  ],
+  "seed": 42,
+  "model_specs": {
+    "logreg": "Pipeline(steps=[('simpleimputer',\n                 SimpleImputer(add_indicator=True, keep_empty_features=True,\n                               strategy='median')),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(class_weight='balanced', max_iter=3000,\n                                    random_state=42))])",
+    "random_forest": "Pipeline(steps=[('simpleimputer',\n                 SimpleImputer(add_indicator=True, keep_empty_features=True,\n                               strategy='median')),\n                ('randomforestclassifier',\n                 RandomForestClassifier(class_weight='balanced_subsample',\n                                        min_samples_leaf=5, n_estimators=300,\n                                        n_jobs=2, random_state=42))])"
+  },
+  "threshold_grid": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95
+  ],
+  "confirmations_grid": [
+    1,
+    2
+  ],
+  "horizon_minutes": 30,
+  "history_seconds": 900,
+  "feature_window_seconds": 300,
+  "stride_seconds": 300,
+  "selected_candidate": "random_forest",
+  "event_recall_goal_reached": true,
+  "event_recall_goal": 0.8,
+  "target_wells": [
+    2,
+    3,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "control_unique_windows": 4056,
+  "control_repeated_fits": 7,
+  "versions": {
+    "python": "3.13.2",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1"
+  },
+  "source_code_hashes": {
+    "benchmark_class2_models.py": "41e213ecd320f10493c20d8eb82fdcf77d1ee87711781824ad6128e2a64ff266",
+    "benchmark_class2_alert_policy.py": "402c7a352a04e6fc68ad05fb34fcb7e2d366670cede329e23452e2221e7d559d",
+    "benchmark_class2_control_specificity.py": "5972f56a002a881b06e6264ed7af657b0b1e770eb556e83f87ee2a502dfe4e37"
+  },
+  "script_sha256": "49f6402d399dfc335e43478c742a560efc7c0e78bd5b1b57bf8816bfb7d7cb89",
+  "limitations": [
+    "Exploratory; both cohorts previously studied; no independent final validation",
+    "Controls used for candidate selection, not training or fold policy tuning",
+    "Same fitted outer model and policy on target and controls; repeated controls are not independent",
+    "Active alerts are not necessarily new warnings; sampled controls are not field FAR",
+    "Coverage conditional on preselected eligible windows, not runtime coverage",
+    "No final full-fit artifact produced in this step; scores uncalibrated"
+  ]
+}

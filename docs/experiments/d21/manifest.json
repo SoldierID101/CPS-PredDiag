@@ -1,0 +1,79 @@
+{
+  "model_version": "logreg_dhsv_h30_v1",
+  "algorithm": "logreg",
+  "artifact": "logreg_dhsv_h30_v1.joblib",
+  "artifact_sha256": "0e3dbe1b2ef69ea053f8799473b6d119017e468799bac33144d091fee653d4c7",
+  "training_cohort_sha256": "bc0697ddc674aa44b3b5eeea212b7474db64356c9563b73408972e9c19d10c99",
+  "training_windows": 503,
+  "positive_windows": 66,
+  "training_wells": [
+    2,
+    3,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "training_events": 11,
+  "features": [
+    "P-MON-CKP_mean",
+    "P-MON-CKP_std",
+    "P-MON-CKP_delta",
+    "P-MON-CKP_slope_per_hour",
+    "P-TPT_mean",
+    "P-TPT_std",
+    "P-TPT_delta",
+    "P-TPT_slope_per_hour",
+    "T-TPT_mean",
+    "T-TPT_std",
+    "T-TPT_delta",
+    "T-TPT_slope_per_hour"
+  ],
+  "sensors": [
+    "P-MON-CKP",
+    "P-TPT",
+    "T-TPT"
+  ],
+  "event_class": 2,
+  "horizon_minutes": 30,
+  "history_seconds": 900,
+  "feature_window_seconds": 300,
+  "stride_seconds": 300,
+  "target_definition": "First observed class 2 in (t,t+1800s], on eligible retrospective decisions; censored outcomes excluded.",
+  "model_spec": "Pipeline(steps=[('simpleimputer',\n                 SimpleImputer(add_indicator=True, keep_empty_features=True,\n                               strategy='median')),\n                ('standardscaler', StandardScaler()),\n                ('logisticregression',\n                 LogisticRegression(class_weight='balanced', max_iter=3000,\n                                    random_state=42))])",
+  "seed": 42,
+  "threshold": 0.8,
+  "confirmations": 1,
+  "policy_selection": {
+    "threshold": 0.8,
+    "confirmations": 1,
+    "inner_event_recall": 0.8181818181818182,
+    "inner_goal_reached": true,
+    "method": "grouped LOOW on full training cohort; existing D20 80% active-event-recall policy rule, not model selection"
+  },
+  "uncalibrated": true,
+  "shadow_mode": true,
+  "smoke_test": "PASS",
+  "versions": {
+    "python": "3.13.2",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "code_hashes": {
+    "train_dhsv30_research_model.py": "44687f086c083ba59eed338e5a5139f2fbb641cf5a3ac284802adaed5d02b67f",
+    "benchmark_class2_models.py": "41e213ecd320f10493c20d8eb82fdcf77d1ee87711781824ad6128e2a64ff266",
+    "benchmark_class2_alert_policy.py": "402c7a352a04e6fc68ad05fb34fcb7e2d366670cede329e23452e2221e7d559d",
+    "ml_agent.py": "7316d81aaab8a05ec85c30c478324698d741b47735115849aa99af3f6a290c35",
+    "ml_agent_v02.py": "50ec27d09149f11569fe12196163ae0f2b5c2f18ead497e85a59283cfb4af011"
+  },
+  "limitations": [
+    "D21 choice is post-hoc after D20; D20 rule selected RF",
+    "No independent final validation; full-fit model has no out-of-sample metric of its own",
+    "Policy grid metrics are selection diagnostics, not unbiased test metrics",
+    "Synthetic smoke verifies compatibility only; real telemetry replay pending",
+    "No E13 quality gate or hard negatives added; not for autonomous control"
+  ]
+}

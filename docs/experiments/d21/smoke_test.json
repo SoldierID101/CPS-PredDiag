@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "synthetic_only": true,
+  "decisions": [
+    {
+      "agent": "ml",
+      "protocol_version": "0.2",
+      "model_version": "logreg_dhsv_h30_v1",
+      "artifact_sha256": "0e3dbe1b2ef69ea053f8799473b6d119017e468799bac33144d091fee653d4c7",
+      "well_id": "SMOKE",
+      "decision_time": "2020-01-01T00:14:59",
+      "event_class": 2,
+      "horizon_minutes": 30,
+      "model_score": 0.40274706803121646,
+      "uncalibrated": true,
+      "sensor_coverage": {
+        "P-MON-CKP": 1.0,
+        "P-TPT": 1.0,
+        "T-TPT": 1.0
+      },
+      "threshold": 0.8,
+      "confirmations": 1,
+      "alarm_active": false,
+      "alarm_new_start": false,
+      "reason": null,
+      "shadow_mode": true,
+      "status": "experimental_prediction"
+    },
+    {
+      "agent": "ml",
+      "protocol_version": "0.2",
+      "model_version": "logreg_dhsv_h30_v1",
+      "artifact_sha256": "0e3dbe1b2ef69ea053f8799473b6d119017e468799bac33144d091fee653d4c7",
+      "well_id": "SMOKE",
+      "decision_time": "2020-01-01T00:19:59",
+      "event_class": 2,
+      "horizon_minutes": 30,
+      "model_score": 0.40450946970908264,
+      "uncalibrated": true,
+      "sensor_coverage": {
+        "P-MON-CKP": 1.0,
+        "P-TPT": 1.0,
+        "T-TPT": 1.0
+      },
+      "threshold": 0.8,
+      "confirmations": 1,
+      "alarm_active": false,
+      "alarm_new_start": false,
+      "reason": null,
+      "shadow_mode": true,
+      "status": "experimental_prediction"
+    }
+  ],
+  "short_history_status": "insufficient_data"
+}
