@@ -136,17 +136,14 @@ def main() -> None:
     st.set_page_config(page_title="CPS-PredDiag · Research", page_icon="📈", layout="wide")
     st.title("CPS-PredDiag")
     st.caption("Исследовательская диагностика нефтяных скважин · Petrobras 3W Dataset v2.0.0")
-    st.warning(
-        "Исследовательский прототип. Не предназначен для промышленного управления. "
-        "Оценки ML не калиброваны; режим oracle_replay использует истинную разметку."
-    )
-
-    view = st.sidebar.radio("Версия исследования", ["DHSV-30 + QC (D25)", "Legacy ML v0.1"], key="research_view")
-    if view == "DHSV-30 + QC (D25)":
+    view = st.sidebar.radio("Версия исследования", ["DHSV-30 + QC (D26)", "Legacy ML v0.1"], key="research_view")
+    if view == "DHSV-30 + QC (D26)":
         from shadow_streamlit import render
         render(st)
         return
 
+    st.warning("Исследовательский прототип. Не предназначен для промышленного управления. "
+               "Оценки ML не калиброваны; режим oracle_replay использует истинную разметку.")
     files = list_class2_files()
     if not files:
         st.error(
