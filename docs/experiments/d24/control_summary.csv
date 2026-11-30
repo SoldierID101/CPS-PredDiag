@@ -1,0 +1,3 @@
+arm,windows,covered,abstentions,coverage,active_windows,negative_windows,negative_abstentions,negative_active_windows,negative_active_fraction_all,negative_active_fraction_covered,alarm_starts
+A_ML,28392,28392,0,1.0,9621,28392,0,9621,0.3388630600169062,0.3388630600169062,342
+B_ML_QC,28392,16744,11648,0.5897435897435898,3401,28392,11648,3401,0.11978726401803325,0.20311753463927376,114

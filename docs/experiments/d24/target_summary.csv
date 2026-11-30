@@ -1,0 +1,3 @@
+arm,windows,covered,abstentions,coverage,active_windows,negative_windows,negative_abstentions,negative_active_windows,negative_active_fraction_all,negative_active_fraction_covered,alarm_starts,positive_windows,positive_abstentions,positive_active_windows,events_total,events_detected,event_recall,events_with_output_start_in_horizon,events_with_retained_original_start
+A_ML,503,503,0,1.0,90,437,0,55,0.12585812356979406,0.12585812356979406,8,66,0,35,11,8,0.7272727272727273,3,3
+B_ML_QC,503,487,16,0.9681908548707754,90,437,16,55,0.12585812356979406,0.13064133016627077,8,66,0,35,11,8,0.7272727272727273,3,3

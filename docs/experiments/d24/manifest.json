@@ -1,0 +1,101 @@
+{
+  "experiment": "D24_quality_gate_ablation",
+  "source_archive_hashes": {
+    "target_alerts.csv": "2e7e6d9732d46e3d1b75e4dbeaabd496aad4699b02e72df2b44c4902fb69635d",
+    "control_alerts.csv": "6cbeabf93bec701070c625b38bb59fde26efe246d4eeddb869a45a9a73343d81"
+  },
+  "code_sha256": {
+    "experiments\\compare_dhsv30_quality_gate.py": "db7a3cdd51f44fc9ddf91168f56b122d3d09031f102d656e327f1a91ac117ef8",
+    "experiments\\benchmark_class2_quality_hardneg.py": "ea5f1936af229a58751ced739ee20f02096aa97d7f3a17526e2c129358e3df77",
+    "experiments\\benchmark_class2_alert_policy.py": "402c7a352a04e6fc68ad05fb34fcb7e2d366670cede329e23452e2221e7d559d",
+    "ml_agent.py": "7316d81aaab8a05ec85c30c478324698d741b47735115849aa99af3f6a290c35"
+  },
+  "quality_rule": "E13: >=2 nonconstant sensors with >=90% coverage in trailing 300s; 900s continuous history",
+  "control_unique_windows": 4056,
+  "control_repeated_folds": 7,
+  "target_summary": [
+    {
+      "arm": "A_ML",
+      "windows": 503,
+      "covered": 503,
+      "abstentions": 0,
+      "coverage": 1.0,
+      "active_windows": 90,
+      "negative_windows": 437,
+      "negative_abstentions": 0,
+      "negative_active_windows": 55,
+      "negative_active_fraction_all": 0.12585812356979406,
+      "negative_active_fraction_covered": 0.12585812356979406,
+      "alarm_starts": 8,
+      "positive_windows": 66,
+      "positive_abstentions": 0,
+      "positive_active_windows": 35,
+      "events_total": 11,
+      "events_detected": 8,
+      "event_recall": 0.7272727272727273,
+      "events_with_output_start_in_horizon": 3,
+      "events_with_retained_original_start": 3
+    },
+    {
+      "arm": "B_ML_QC",
+      "windows": 503,
+      "covered": 487,
+      "abstentions": 16,
+      "coverage": 0.9681908548707754,
+      "active_windows": 90,
+      "negative_windows": 437,
+      "negative_abstentions": 16,
+      "negative_active_windows": 55,
+      "negative_active_fraction_all": 0.12585812356979406,
+      "negative_active_fraction_covered": 0.13064133016627077,
+      "alarm_starts": 8,
+      "positive_windows": 66,
+      "positive_abstentions": 0,
+      "positive_active_windows": 35,
+      "events_total": 11,
+      "events_detected": 8,
+      "event_recall": 0.7272727272727273,
+      "events_with_output_start_in_horizon": 3,
+      "events_with_retained_original_start": 3
+    }
+  ],
+  "control_summary": [
+    {
+      "arm": "A_ML",
+      "windows": 28392,
+      "covered": 28392,
+      "abstentions": 0,
+      "coverage": 1.0,
+      "active_windows": 9621,
+      "negative_windows": 28392,
+      "negative_abstentions": 0,
+      "negative_active_windows": 9621,
+      "negative_active_fraction_all": 0.3388630600169062,
+      "negative_active_fraction_covered": 0.3388630600169062,
+      "alarm_starts": 342
+    },
+    {
+      "arm": "B_ML_QC",
+      "windows": 28392,
+      "covered": 16744,
+      "abstentions": 11648,
+      "coverage": 0.5897435897435898,
+      "active_windows": 3401,
+      "negative_windows": 28392,
+      "negative_abstentions": 11648,
+      "negative_active_windows": 3401,
+      "negative_active_fraction_all": 0.11978726401803325,
+      "negative_active_fraction_covered": 0.20311753463927376,
+      "alarm_starts": 114
+    }
+  ],
+  "limitations": [
+    "Exploratory paired analysis of D20 OOF policies, not D21 full-fit performance; no refit",
+    "Previously studied cohorts; E13 reserved wells not used; no independent validation",
+    "Abstentions are unknown, not true negatives; all-window denominators retained",
+    "B starts may be resumptions after abstention; not necessarily new physical warnings",
+    "Archived eligible decision schedule, not continuous operational FAR",
+    "Quality gate is a hypothesis; exact constancy does not prove sensor failure",
+    "Not a test of all agents or operational Coordinator; no UI or model changes"
+  ]
+}
