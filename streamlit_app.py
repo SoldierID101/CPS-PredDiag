@@ -141,6 +141,12 @@ def main() -> None:
         "Оценки ML не калиброваны; режим oracle_replay использует истинную разметку."
     )
 
+    view = st.sidebar.radio("Версия исследования", ["DHSV-30 (D23)", "Legacy ML v0.1"], key="research_view")
+    if view == "DHSV-30 (D23)":
+        from shadow_streamlit import render
+        render(st)
+        return
+
     files = list_class2_files()
     if not files:
         st.error(
