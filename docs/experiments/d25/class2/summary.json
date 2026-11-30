@@ -1,0 +1,40 @@
+{
+  "well_id": "00002",
+  "model_version": "logreg_dhsv_h30_v1",
+  "artifact_sha256": "0e3dbe1b2ef69ea053f8799473b6d119017e468799bac33144d091fee653d4c7",
+  "file_onset_class2": "2013-11-04T04:09:25",
+  "scheduled_decisions": 40,
+  "predictions": 40,
+  "abstentions_or_errors": 0,
+  "alarm_active_decisions": 7,
+  "new_alarm_starts": 1,
+  "onset_note": "First observed class 2, not necessarily physical failure onset",
+  "validation_note": "Technical real-data replay, not an independent performance evaluation",
+  "new_alarm_starts_in_30m_before_onset": 1,
+  "first_new_alarm_lead_minutes": 28.417,
+  "shadow_mode": true,
+  "ml_influences_coordinator": false,
+  "decision_levels": {
+    "unknown": 40
+  },
+  "advisory": {
+    "quality_version": "e13_exact_constancy_v1",
+    "covered": 23,
+    "coverage": 0.575,
+    "qc_abstentions": 17,
+    "ml_unavailable": 0,
+    "active_decisions": 7,
+    "output_starts": 1,
+    "retained_ml_starts": 1,
+    "resumptions": 0,
+    "retained_starts_in_30m_before_onset": 1,
+    "first_retained_start_lead_minutes": 28.417
+  },
+  "qc_influences_coordinator": false,
+  "source_file": "D:\\CPS-PredDiag\\dataset\\2\\WELL-00002_20131104004101.parquet",
+  "source_sha256": "d0ad21a089741bb97c08823eee1e00df2db9915715c8f8c3561dd9ee1e8644e0",
+  "threshold": 0.8,
+  "confirmations": 1,
+  "training_well": true,
+  "source_class_folder": 2
+}

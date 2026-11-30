@@ -1,0 +1,40 @@
+{
+  "well_id": "00034",
+  "model_version": "logreg_dhsv_h30_v1",
+  "artifact_sha256": "0e3dbe1b2ef69ea053f8799473b6d119017e468799bac33144d091fee653d4c7",
+  "file_onset_class2": null,
+  "scheduled_decisions": 61,
+  "predictions": 61,
+  "abstentions_or_errors": 0,
+  "alarm_active_decisions": 29,
+  "new_alarm_starts": 19,
+  "onset_note": "First observed class 2, not necessarily physical failure onset",
+  "validation_note": "Technical real-data replay, not an independent performance evaluation",
+  "new_alarm_starts_in_30m_before_onset": null,
+  "first_new_alarm_lead_minutes": null,
+  "shadow_mode": true,
+  "ml_influences_coordinator": false,
+  "decision_levels": {
+    "unknown": 61
+  },
+  "advisory": {
+    "quality_version": "e13_exact_constancy_v1",
+    "covered": 0,
+    "coverage": 0.0,
+    "qc_abstentions": 61,
+    "ml_unavailable": 0,
+    "active_decisions": 0,
+    "output_starts": 0,
+    "retained_ml_starts": 0,
+    "resumptions": 0,
+    "retained_starts_in_30m_before_onset": null,
+    "first_retained_start_lead_minutes": null
+  },
+  "qc_influences_coordinator": false,
+  "source_file": "dataset\\9\\WELL-00034_20190825004401.parquet",
+  "source_sha256": "2d9da24c36bdd79e22a8e04370a2268ca6218a106a2e2936f7bca2595866d0aa",
+  "threshold": 0.8,
+  "confirmations": 1,
+  "training_well": false,
+  "source_class_folder": 9
+}

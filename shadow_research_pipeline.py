@@ -13,11 +13,12 @@ from experiments.offline_replay_ml_v02 import telemetry_only
 from ml_agent_v02 import REQUIRED_HISTORY_SECONDS
 from prognostic_agent import PrognosticAgent
 from rule_config import load_rule_agent
+from quality_agent import combine_advisory, advisory_summary
 
 ROOT = Path(__file__).resolve().parent
 DATASET = ROOT / 'dataset'
 RULES = ROOT / 'rules/class2_dhsv.json'
-OUTPUT = ROOT / 'outputs/dhsv30_shadow_ui'
+OUTPUT = ROOT / 'outputs/dhsv30_quality_ui_d25'
 SENSORS = ('P-PDG', 'P-TPT', 'P-MON-CKP', 'T-TPT')
 CLASSES = (0, 2, 9)
 
@@ -60,6 +61,9 @@ def combined_replay(raw, model, config, *, well_id, rules_file=RULES):
     table['prognostic_results'] = [len(r['agents']['prognostic']) for r in base_results]
     summary.update({'shadow_mode': True, 'ml_influences_coordinator': False,
                     'decision_levels': {str(k): int(v) for k, v in table.decision_level.value_counts().items()}})
+    table = combine_advisory(sensor_frame, table, confirmations=config.confirmations)
+    summary['advisory'] = advisory_summary(table, summary['file_onset_class2'])
+    summary['qc_influences_coordinator'] = False
     return sensor_frame, table, base_results, summary
 
 
